@@ -5,12 +5,50 @@ set -euo pipefail
 # It is not a supported installer. Modifications to it, or requests for
 # modifications, will not be approved.
 #
+# Opt-in only. Never run this as a default after adding or renaming a skill.
+# Skills are project/repo-scoped; flooding ~/.claude/skills or ~/.agents/skills
+# is not the package workflow.
+#
 # Links all skills in the repository into the local skill directories used by
 # each agent harness for live author testing:
 #   - ~/.claude/skills: Claude Code
 #   - ~/.agents/skills: Codex and other Agent Skills-compatible harnesses
 # Consumer updates use the published remote via /sync-skills (plugin or
 # skills.sh). That skill refuses this symlink shape and will not git pull here.
+
+opted_in=0
+for arg in "$@"; do
+  case "$arg" in
+    --i-mean-it) opted_in=1 ;;
+    -h|--help)
+      cat <<'EOF'
+Usage: YAMI_LINK_SKILLS=1 scripts/link-skills.sh
+   or: scripts/link-skills.sh --i-mean-it
+
+Opt-in author-link testing only. Symlinks skills into ~/.claude/skills and
+~/.agents/skills. Not a consumer install; do not run after skill add/rename
+unless you explicitly want global links.
+EOF
+      exit 0
+      ;;
+    *)
+      echo "error: unknown argument: $arg" >&2
+      echo "Opt in with YAMI_LINK_SKILLS=1 or --i-mean-it (see --help)." >&2
+      exit 1
+      ;;
+  esac
+done
+
+if [ "${YAMI_LINK_SKILLS:-}" = "1" ]; then
+  opted_in=1
+fi
+
+if [ "$opted_in" -ne 1 ]; then
+  echo "refused: link-skills.sh is opt-in author testing only; it must not flood global skill dirs by default." >&2
+  echo "To run deliberately: YAMI_LINK_SKILLS=1 $0" >&2
+  echo "                 or: $0 --i-mean-it" >&2
+  exit 1
+fi
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 DESTS=("$HOME/.claude/skills" "$HOME/.agents/skills")
