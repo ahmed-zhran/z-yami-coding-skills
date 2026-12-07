@@ -1,5 +1,11 @@
 # z-yami-coding-skills
 
+## 2.0.1
+
+### Patch Changes
+
+- [`3710730`](https://github.com/ahmed-zhran/z-yami-coding-skills/commit/3710730c7575af22448eae9a6c98d2170fa12b26) Thanks [@ahmed-zhran](https://github.com/ahmed-zhran)! - `/ship-spec` and `/ship-release` keep one fresh context and one pull request per ticket. The session chooses the mechanism: Hermes kanban when it is a Hermes agent, Herdr when that session is inside Herdr, then subagents.
+
 ## 2.0.0
 
 ### Major Changes
