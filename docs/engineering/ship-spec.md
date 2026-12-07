@@ -19,11 +19,11 @@ You invoke this by typing `/ship-spec`, and the agent won't reach for it on its 
 
 ## Prerequisites
 
-[setup-z-yami-coding-skills](https://aihero.dev/skills-setup-z-yami-coding-skills) has been run in the repo. The spec's base is an open `release/<N>`, unless you name another. Once tickets are ready to build, this session is inside Herdr: the TUI (`HERDR_ENV=1`) or Herdr Desktop (`HC_TERMINAL_ID` set). If it is neither, the skill stops rather than building the tickets in this session.
+[setup-z-yami-coding-skills](https://aihero.dev/skills-setup-z-yami-coding-skills) has been run in the repo. The spec's base is an open `release/<N>`, unless you name another. Once tickets are ready to build, this session picks a mechanism: Hermes kanban when it is a Hermes agent, Herdr when it is inside Herdr (TUI `HERDR_ENV=1`, Desktop `HC_TERMINAL_ID`), otherwise a subagent per ticket. It does not stop for lack of Herdr, and it does not fold the tickets onto one branch.
 
 ## Authority
 
-The leading word is **authority**. This door owns the spec land. The shipping session keeps its own tab, opens ticket sessions in sibling tabs (at most six per 2×3 grid), steers them (screen-read loop for allowlist dialogs that stay `working`), lands every ticket, and closes each child's pane after land. You stop once: the spec pull request into the release. `/ship-release` owns a higher land gate and lands the spec itself.
+The leading word is **authority**. This door owns the spec land. The shipping session keeps the shaping work, starts each ready ticket in a fresh context, steers it, and lands every ticket. The mechanism is Hermes kanban, Herdr, or a subagent, in that order, using the first one this session can run. You stop once: the spec pull request into the release. `/ship-release` owns a higher land gate and lands the spec itself.
 
 ## Common questions
 
@@ -35,6 +35,10 @@ It keeps that issue and that ticket list, then continues at the frontier. Ticket
 
 No. This session lands those under spec authority. You approve the spec pull request.
 
+**What if I am not in Herdr?**
+
+The tickets still build. Herdr is used when this session is inside it and Hermes kanban is not the pick. Otherwise each ready ticket is a subagent with its own pull request. You still approve only the spec pull request.
+
 **Why is `/to-spec` still one spec?**
 
 `/to-spec` publishes the feature already settled in this conversation. A second feature is a second conversation, and a second `/to-spec` or a second `/ship-spec`. `/ship-release` is the command that walks every feature in the release.
@@ -42,9 +46,9 @@ No. This session lands those under spec authority. You approve the spec pull req
 ## It's working if
 
 - The run still has the spec you named. A second spec issue was not opened.
-- Ready tickets appear in sibling child tabs (not the shipping tab), and blocked tickets do not.
-- A landed ticket's pane is closed instead of left empty.
-- Ticket panes do not wait on you for shell approvals or ticket merges; the shipping session handles those.
+- Ready tickets run outside this window (a kanban card, a Herdr child tab, or a subagent), and blocked tickets do not.
+- When Herdr was chosen, a landed ticket's pane is closed instead of left empty.
+- Ticket sessions do not wait on you for shell approvals or ticket merges. The shipping session handles those.
 - After you approve the spec pull request, `spec/<issue>` has merged into the release.
 
 ## Where it fits

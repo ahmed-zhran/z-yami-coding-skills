@@ -55,34 +55,32 @@ A fail means the tickets (and maybe the feature cut or the release's feature ord
 
 A ticket is ready when every blocker has landed. Leave a blocked ticket unstarted. A ticket that already has an open pull request into its base is waiting for this session to land it: land it under step 4 and do not start a second session. A ticket that has already landed is done. When every ticket of this spec has landed, continue at step 5.
 
-`/implement-spec` is a different door: one branch and one pull request. This procedure gives each ticket its own session.
+`/implement-spec` is a different door: one integration branch and one pull request. This procedure gives each ticket its own session, its own branch, and its own pull request into its recorded base.
 
-When a ready ticket still needs a session, pick one host from the environment and use it for every ticket of this spec. Open, pack, and retire children only through [`CHILD-SESSIONS.md`](CHILD-SESSIONS.md): parent tab stays alone, children live in sibling tabs (max 6 per tab, 2×3 grid), and a finished child's pane is closed so it does not keep a slot.
+### Flow
 
-**TUI.** `HERDR_ENV` is `1`. Follow the TUI path in `CHILD-SESSIONS.md` (Skill tool "herdr").
+The flow does not change with the mechanism. For every ready ticket that still needs work:
 
-**Desktop.** `HC_TERMINAL_ID` is set. Follow the Desktop path in `CHILD-SESSIONS.md` (Skill tools "herdr-core" and "herdr-app").
+- Build it in a fresh context, not in this session's window.
+- The worker follows `ticket-flow` for that issue. It cuts the branch from the recorded base, opens the pull request into that base, reports the URL to this session, and lands only when this session says so. It does not land the spec, and it does not start further tickets.
+- This session steers that worker until the URL or an escalate arrives. Answer what the ticket, the spec, or the docs already settle. A change that would break `GLOSSARY.md`, an ADR, `docs/agents/stack.md`, or a surface architecture doc, or a breaking change the ticket did not already settle, is an **escalate**. Tell the human in this session, wait, then relay the answer. The human does not sit in the child.
+- When the pull request is open and CI is green, tell the worker to continue `ticket-flow` from its land step. After the land, retire that child. Then start the tickets it was blocking, and steer those the same way.
 
-**Neither** variable is set. Stop. Say this session is not inside Herdr TUI or Herdr Desktop. Parallel sessions exist only inside one of those hosts.
+### Mechanism
 
-**Steer** every ticket session this run started until that session reports its pull request URL or an escalate. Steering is this session's job. The human does not sit in those panes. The generic `hc` / `herdr` manuals say a blocked child needs a person; for children this session started, that person is this session.
+Pick once per run. Use the first option you can start, steer, and retire. Say the pick in one line. A missing earlier option is not a stop: use the next one. Do not build the ticket in this session. Do not fold its branch into the spec without that pull request.
 
-Do not wait only on status. Cursor's "Run this command?" / "Not in allowlist" dialog (and "Waiting for approval") often leaves the child status as `working`: the turn does not advance, and `hc wait` sits until its timeout while the dialog is already on screen. While any ticket child is `working` or `blocked`, poll the screen every few seconds (`hc read` / `herdr agent read`). On Desktop you may still use short `hc wait --children any --timeout` check-ins between reads; the read loop is what catches allowlist dialogs. On the TUI use the matching short wait from the herdr skill the same way.
+1. **Hermes kanban**, when this session is a Hermes agent and the board can run the ticket. This session is a Hermes agent when `kanban_create` is a tool here, or `HERMES_PROFILE` or `HERMES_KANBAN_TASK` is set. Follow Hermes's own kanban guidance. Assign only profiles that already exist. One card per ready ticket. Link blocker cards so a ticket stays gated until those cards are done. The worker runs `ticket-flow` and reports the pull request URL on the card. Steer by commenting on the card. Kanban cannot run when the toolset is off, no assignee profile exists, or the dispatcher will not spawn the worker.
 
-On every read, `blocked`, `error`, timeout check-in, or child report:
+2. **Herdr**, when this session is inside Herdr: `HERDR_ENV` is `1` (TUI) or `HC_TERMINAL_ID` is set (Desktop). Open, pack, steer, and retire through [`CHILD-SESSIONS.md`](CHILD-SESSIONS.md).
 
-1. If the screen shows "Run this command?", "Not in allowlist", or "Waiting for approval": press `hc keys <t> y` (or the matching herdr send-keys) immediately. That is run-once. One `y` clears one queued approval ("Approval 1 of 2"); read again and repeat until the dialog is gone. Do not send shift+tab or choose Run Everything unless the human in this session asks.
-2. A question the ticket, the spec, or the docs already answer: answer it in the child's session (`hc send` / `herdr agent prompt`).
-3. A change that would break `GLOSSARY.md`, an ADR, `docs/agents/stack.md`, or a surface architecture doc, or a breaking change the ticket did not already settle: that is an **escalate**. Tell the human in *this* session what the child wants, wait for their answer, then relay it to the child.
-4. The pull request URL: continue at step 4 for that ticket.
+3. **Subagents** otherwise. One subagent per ticket, started with a fresh context window (not a fork of this conversation), in its own worktree. The task is `ticket-flow` for that issue: stop at the open pull request, report the URL here, and wait for land. Steer in this session's turn.
 
-Do not treat `working` as "no person needed" when an approval dialog is on screen. Do not leave a child you started waiting on the human at that pane's keyboard. Do not ask the human to press keys in a child pane.
-
-When one ticket lands, start the tickets it was blocking, and steer those the same way.
+Use that same mechanism for every ticket of this run. If it cannot start or steer a later ticket, use the next option for that ticket and say so.
 
 ## 4. Land each ticket
 
-This session owns every ticket land for this spec. When a ticket's pull request is open, wait until CI is green, then tell that session to continue `ticket-flow` from its land step: a message in its Herdr pane, or `hc send` on Desktop. Do not ask the user to approve a ticket pull request. After that ticket has landed, retire its child pane (and an empty child tab) per `CHILD-SESSIONS.md`. Repeat until every ticket whose base is this `spec/<issue>` has landed.
+This session owns every ticket land for this spec. When a ticket's pull request is open, wait until CI is green, then tell that worker to continue `ticket-flow` from its land step, on the channel that mechanism uses (a kanban comment, a Herdr send, or the subagent's turn). Do not ask the user to approve a ticket pull request. After that ticket has landed, retire the child the way that mechanism retires it (for Herdr, [`CHILD-SESSIONS.md`](CHILD-SESSIONS.md)). Repeat until every ticket whose base is this `spec/<issue>` has landed.
 
 ## 5. Land the spec
 

@@ -20,7 +20,7 @@ Herdr Desktop, with `hc` on `PATH`. A session that is already inside a core term
 
 ## The host
 
-The leading word is the **host**. `spec-flow` picks one host and stays there for that spec. On Desktop it calls this skill, labels each ticket terminal into a sibling child tab of the current space (max six per 2×3 grid; the parent's tab stays alone), **steers** that terminal until the pull request URL arrives, lands the ticket under the ship door's authority, then closes the finished child. On the TUI it calls `herdr` instead. `/ship-spec` and `/ship-release` both reach that procedure.
+The leading word is the **host**. When `spec-flow` chose Herdr, it stays on one host for that run. On Desktop it calls this skill, labels each ticket terminal into a sibling child tab of the current space (max six per 2×3 grid; the parent's tab stays alone), **steers** that terminal until the pull request URL arrives, lands the ticket under the ship door's authority, then closes the finished child. On the TUI it calls `herdr` instead. `/ship-spec` and `/ship-release` reach that procedure only for the Herdr pick. Hermes kanban and subagents are the other mechanisms, and they do not call this skill.
 
 ## Common questions
 
@@ -42,7 +42,7 @@ Cursor's "Run this command?" / "Not in allowlist" dialog usually leaves status a
 - Ticket terminals do not wait on you for shell approvals; the parent clears them from a screen-read loop, not only from a `blocked` status.
 - The parent lands the ticket when the ship door owns that level (under `/ship-spec` or `/ship-release`).
 - Child tabs stay in the parent's space with `--focus false`; the window does not jump to another space for agent experiments.
-- Outside both hosts, the release stops instead of building every ticket in the parent session.
+- When `spec-flow` did not choose Herdr, this skill stays unused. The run continues with Hermes kanban or a subagent.
 
 ## Where it fits
 

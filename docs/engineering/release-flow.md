@@ -12,11 +12,11 @@ Reach for `/release` when you want only to open the branch, only to finish, or a
 
 ## Prerequisites
 
-The tracker and branching policy from [setup-z-yami-coding-skills](https://aihero.dev/skills-setup-z-yami-coding-skills). Herdr, once a spec's tickets are ready: the TUI (`HERDR_ENV=1`) or Desktop (`HC_TERMINAL_ID`). No open blocking box in `docs/agents/pending-release.md`.
+The tracker and branching policy from [setup-z-yami-coding-skills](https://aihero.dev/skills-setup-z-yami-coding-skills). Once a spec's tickets are ready, the session uses the same mechanism as [spec-flow](https://github.com/ahmed-zhran/z-yami-coding-skills/blob/main/docs/engineering/spec-flow.md): Hermes kanban, then Herdr, then a subagent. No open blocking box in `docs/agents/pending-release.md`.
 
 ## Authority
 
-The leading idea beside one procedure per feature is **authority**. `/ship-release` owns the release land. Naming the features stays in the session you started. Each feature is then `spec-flow` under release authority: its own ticket list, its own fresh session per ready ticket (sibling child tabs, max six per 2×3 grid), and its own landing into the release without a separate ask. Bug tickets opened while testing use that same child-session packing and the same **steer** loop (screen reads every few seconds; Cursor allowlist dialogs often stay `working`), then close the pane after land. The next feature starts after that merge. Those ticket sessions know the ticket, not the whole release conversation.
+The leading idea beside one procedure per feature is **authority**. `/ship-release` owns the release land. Naming the features stays in the session you started. Each feature is then `spec-flow` under release authority: its own ticket list, its own fresh session per ready ticket, and its own landing into the release without a separate ask. The mechanism is the one `spec-flow` picks (Hermes kanban, Herdr, or a subagent). Bug tickets opened while testing use that same flow and steer. The next feature starts after that merge. Those ticket sessions know the ticket, not the whole release conversation.
 
 Stack and architecture docs that are missing stop the run. The skill tells you which command to type. It does not pick a framework or a folder layout for you.
 
@@ -33,7 +33,7 @@ No. Release authority lands those. You approve the release pull request into `ma
 ## It's working if
 
 - Features ship one at a time. The next spec starts after `spec/<issue>` has merged into the release.
-- A ticket with an open blocker has no pane yet.
+- A ticket with an open blocker has no session yet.
 - Ticket and spec merges do not wait on you.
 - You are asked to approve the release pull request into `main`.
 - The tag is on `main`, and the pending-release file on `main` still has open boxes.

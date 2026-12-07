@@ -19,7 +19,7 @@
 ## Requirements
 
 - Claude Code, Codex, or another agent that [skills.sh](https://skills.sh) can install into (Cursor, OpenCode, Windsurf, Devin, Amp, Pi).
-- `/ship-spec` and `/ship-release` run inside [Herdr](https://herdr.dev) once a spec's tickets are ready to build. The TUI sets `HERDR_ENV=1`. Herdr Desktop sets `HC_TERMINAL_ID`. The other skills do not need Herdr.
+- `/ship-spec` and `/ship-release` keep one fresh context and one pull request per ready ticket. The session picks the mechanism: Hermes kanban when it is a Hermes agent, [Herdr](https://herdr.dev) when that session is inside Herdr (TUI `HERDR_ENV=1`, Desktop `HC_TERMINAL_ID`), otherwise subagents. The other skills do not need Herdr.
 
 ## Installation
 
@@ -52,13 +52,13 @@ When the installer asks which skills to take, include `setup-z-yami-coding-skill
 1. Run **`/setup-z-yami-coding-skills`** once per repo. It configures the issue tracker, triage labels, domain docs, the branching policy, and (in a monorepo) the surface map.
 2. Run **`/ask-yami`** when you are unsure which skill fits. It checks the project's state, names the next command, and stops.
 
-A whole release, after setup, is one command. It needs Herdr, as noted above.
+A whole release, after setup, is one command. Ticket sessions use the mechanism above.
 
 ```text
 /ship-release 2
 ```
 
-That names every feature, ships each one with `/ship-spec` under release authority, and waits until that spec has landed before the next. The shipping session steers every ticket pane it opened and lands tickets and specs. You approve only the release pull request into `main`. The next release waits until you clear `docs/agents/pending-release.md`.
+That names every feature, ships each one with `/ship-spec` under release authority, and waits until that spec has landed before the next. The shipping session steers every ticket it started and lands tickets and specs. You approve only the release pull request into `main`. The next release waits until you clear `docs/agents/pending-release.md`.
 
 The same cycle, one level at a time:
 

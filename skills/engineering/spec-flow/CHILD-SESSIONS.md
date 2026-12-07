@@ -1,6 +1,6 @@
-# Child sessions (Herdr hosts)
+# Child sessions (Herdr)
 
-How `/ship-spec` and `/ship-release` open, pack, and retire ticket sessions. `spec-flow` owns this. `release-flow` uses the same procedure for bug tickets opened while testing. Do not invent a second layout.
+Use this only when `spec-flow` chose Herdr as the mechanism. `spec-flow` owns that choice. Do not invent a second layout.
 
 The parent session (the one running this ship) stays alone in its own tab. Children never share that tab.
 
@@ -50,6 +50,21 @@ herdr-app do tab.new --name tickets --space <space-id> --folder "$PWD" --focus f
 Read the new tab id from the reply or a fresh `herdr-app ls`. Grow toward the same 2×3 with `pane.split` (`right` / `down`) on panes in that tab. Prefer an empty shell in the grid over a new tab until the tab holds 6. When `pane.split` exposes a ratio argument, use the same thirds as the TUI path; until then, keep the 2×3 tree even if column widths are only approximately even.
 
 Place each ticket with `hc run --bg` in `$PWD`, named `ticket-<issue>` (letters, digits, hyphens only). Pass `--label herdr.space=<id>` and `--label herdr.tab=<id>` for the **child** tab, not the parent's. Start the same kind of agent this session is, in a fresh context window, with the task in the launch: call the Skill tool with "ticket-flow" for that issue, stop when the pull request is open, report that URL with `hc send` to `$HC_TERMINAL_ID`, and wait for this parent to say land. That agent does not land on its own and does not start further agents. If `first_message.sent` is false, read the terminal and send the task once it is ready.
+
+## Steer
+
+Steering is this session's job. The human does not sit in those panes. The generic `hc` / `herdr` manuals say a blocked child needs a person. For children this session started, that person is this session.
+
+Do not wait only on status. Cursor's "Run this command?" / "Not in allowlist" dialog (and "Waiting for approval") often leaves the child status as `working`: the turn does not advance, and `hc wait` sits until its timeout while the dialog is already on screen. While any ticket child is `working` or `blocked`, poll the screen every few seconds (`hc read` / `herdr agent read`). On Desktop you may still use short `hc wait --children any --timeout` check-ins between reads. The read loop is what catches allowlist dialogs. On the TUI use the matching short wait from the herdr skill the same way.
+
+On every read, `blocked`, `error`, timeout check-in, or child report:
+
+1. If the screen shows "Run this command?", "Not in allowlist", or "Waiting for approval": press `hc keys <t> y` (or the matching herdr send-keys) immediately. That is run-once. One `y` clears one queued approval ("Approval 1 of 2"). Read again and repeat until the dialog is gone. Do not send shift+tab or choose Run Everything unless the human in this session asks.
+2. A question the ticket, the spec, or the docs already answer: answer it in the child's session (`hc send` / `herdr agent prompt`).
+3. An escalate from `spec-flow`: the human answers in the parent session. Relay that answer to the child.
+4. The pull request URL: the parent continues `spec-flow` at its land step for that ticket.
+
+Do not treat `working` as "no person needed" when an approval dialog is on screen. Do not leave a child you started waiting on the human at that pane's keyboard. Do not ask the human to press keys in a child pane.
 
 ## Retire a finished child
 

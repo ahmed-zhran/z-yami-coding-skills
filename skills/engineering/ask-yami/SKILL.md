@@ -46,7 +46,7 @@ Every spec and ticket carries a `**Base:**` line, written when that issue is cre
 3. **Branch: can you settle every question in conversation?** If one needs a runnable answer, detour through **`/prototype`**, bridged by **`/handoff`** in both directions.
 4. **Branch: is this a multi-session build?**
    - **Yes.** One spec per feature. The doors are the same ones you would type by hand:
-     - **One spec**, through its tickets, until `spec/<issue>` lands in the release: **`/ship-spec`**. It keeps an existing usable spec, or publishes one with the `/to-spec` template. It keeps existing tickets, or slices them with the `/to-tickets` rules. Each ready ticket then runs in a fresh session, the same procedure as **`/ship-ticket`**. The shipping session steers those panes and lands every ticket; you approve only the spec pull request.
+     - **One spec**, through its tickets, until `spec/<issue>` lands in the release: **`/ship-spec`**. It keeps an existing usable spec, or publishes one with the `/to-spec` template. It keeps existing tickets, or slices them with the `/to-tickets` rules. Each ready ticket then runs in a fresh session, the same procedure as **`/ship-ticket`**. The shipping session picks the mechanism (Hermes kanban when it is a Hermes agent, otherwise Herdr, otherwise subagents), steers those sessions, and lands every ticket. You approve only the spec pull request.
      - **The phases, by hand**: **`/to-spec`** (this conversation, one feature), then **`/to-tickets`**, then **`/ship-ticket <n>`** per ticket. When those tickets have landed, **`/ship-spec <issue>`** lands the spec. Repeat `/ship-spec` once per feature.
      - **One ticket's phases**: **`/start-work <n>`**, **`/implement <n>`**, **you review the PR**, then **`/land <pr>`**.
      - **All of one spec's tickets in one pull request**: **`/implement-spec`**. That is a different door. `/ship-spec` and `/ship-release` give each ticket its own pull request into the spec branch, then land the spec.
@@ -57,7 +57,7 @@ Every spec and ticket carries a `**Base:**` line, written when that issue is cre
 
 ### Context hygiene
 
-Keep steps 2 to 4 (through `/to-spec` and `/to-tickets` for one feature) in **one unbroken context window**. Each `/ship-ticket` or `/implement` then starts fresh, working from its ticket. `/ship-spec` and `/ship-release` keep shaping in one window and put each ready ticket in its own Herdr session. The limit is the **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**; near it, `/compact` at the nearest phase boundary (see Phase boundaries).
+Keep steps 2 to 4 (through `/to-spec` and `/to-tickets` for one feature) in **one unbroken context window**. Each `/ship-ticket` or `/implement` then starts fresh, working from its ticket. `/ship-spec` and `/ship-release` keep shaping in one window and put each ready ticket in its own fresh context. The session picks how: Hermes kanban when it is a Hermes agent, Herdr when it is inside Herdr, otherwise subagents. The limit is the **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**; near it, `/compact` at the nearest phase boundary (see Phase boundaries).
 
 ## On-ramps
 
@@ -132,9 +132,9 @@ Read [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree and the rea
 - **`/writing-for-agents`**: how to write skills, AGENTS.md, and docs agents read.
 - **`/mermaid-validator`**: check Mermaid diagrams before committing docs.
 - **`/git-guardrails`**, **`/setup-pre-commit`**: one-time safety and quality hooks.
-- **`herdr`**: control the Herdr TUI from inside a pane (`HERDR_ENV=1`). `spec-flow` calls it on the TUI so each ready ticket gets a pane in a sibling child tab (max 6 per tab, 2×3 grid; parent tab stays alone). `/ship-spec` and `/ship-release` both reach that procedure. Focus etiquette: stay in the current workspace, `--no-focus` for background work. The file is a pinned copy plus that overlay; see `.agents/external-skills.md`.
-- **`herdr-core`**: control Herdr Desktop terminals with `hc` (`HC_TERMINAL_ID` is set). `spec-flow` calls it on Desktop so each ready ticket gets its own terminal in a child tab, then steers that terminal with a screen-read loop (allowlist dialogs often stay `working`). Focus etiquette: own space only, no focus theft. Run `hc --skill` for the live flags.
-- **`herdr-app`**: show and arrange the Herdr Desktop window. `spec-flow` calls it so ticket terminals appear in sibling child tabs of the current space, not the parent's tab. Default `--focus false`; never `space.select` for convenience.
+- **`herdr`**: control the Herdr TUI from inside a pane (`HERDR_ENV=1`). `spec-flow` calls it when it chose Herdr on the TUI, so each ready ticket gets a pane in a sibling child tab (max 6 per tab, 2×3 grid; parent tab stays alone). Focus etiquette: stay in the current workspace, `--no-focus` for background work. The file is a pinned copy plus that overlay; see `.agents/external-skills.md`.
+- **`herdr-core`**: control Herdr Desktop terminals with `hc` (`HC_TERMINAL_ID` is set). `spec-flow` calls it when it chose Herdr on Desktop, so each ready ticket gets its own terminal in a child tab, then steers that terminal with a screen-read loop (allowlist dialogs often stay `working`). Focus etiquette: own space only, no focus theft. Run `hc --skill` for the live flags.
+- **`herdr-app`**: show and arrange the Herdr Desktop window. `spec-flow` calls it when it chose Herdr on Desktop, so ticket terminals appear in sibling child tabs of the current space, not the parent's tab. Default `--focus false`; never `space.select` for convenience.
 - **`herdr-guide`**: help a human install, learn, or troubleshoot Herdr. Not the skill that drives panes or terminals. Teaches Focus etiquette for agents in a shared window.
 
 ## Designs (external)

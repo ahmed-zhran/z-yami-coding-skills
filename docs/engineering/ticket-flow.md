@@ -16,7 +16,7 @@ The issue tracker and `docs/agents/branching.md` from [setup-z-yami-coding-skill
 
 ## Authority
 
-The leading idea beside one procedure is **authority**. `/ship-ticket` owns the ticket land. When a parent started this session, that parent owns the ticket land: stop at the open pull request, report the URL, and land only when the parent says so. `/start-work`, `/implement`, and `/land` remain the doors onto single phases. A bug takes the diagnosis path instead of the build path. When a parent named a report address, doc-break questions go there, not to a human at this pane's keyboard.
+The leading idea beside one procedure is **authority**. `/ship-ticket` owns the ticket land. When a parent started this session, that parent owns the ticket land: stop at the open pull request, report the URL, and land only when the parent says so. `/start-work`, `/implement`, and `/land` remain the doors onto single phases. A bug takes the diagnosis path instead of the build path. When a parent started this session, doc-break questions go to the address it named (a kanban card, a Herdr terminal, or the parent turn), not to a human at this pane's keyboard.
 
 ## Common questions
 

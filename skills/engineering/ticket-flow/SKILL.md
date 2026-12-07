@@ -27,7 +27,7 @@ Call the Skill tool with "branch-lineage" and follow its **resolve the base** an
 
 ## 3. Build
 
-Before writing code, read what binds the area: `GLOSSARY.md`, ADRs, `docs/agents/stack.md`, and the architecture doc for each surface the ticket touches (`docs/agents/architecture/<surface>.md`). New code goes where the architecture doc says. A dependency for a slot `stack.md` already fills is not added. If you need to break either, stop and ask. When a parent session started this one and named a report address (`hc send` to that terminal), send the question there and wait for the reply; do not wait on a human at this pane's keyboard. Search `docs/solutions/` for notes on the area (call the Skill tool with "learnings").
+Before writing code, read what binds the area: `GLOSSARY.md`, ADRs, `docs/agents/stack.md`, and the architecture doc for each surface the ticket touches (`docs/agents/architecture/<surface>.md`). New code goes where the architecture doc says. A dependency for a slot `stack.md` already fills is not added. If you need to break either, stop and ask. When a parent session started this one, send the question to the address it named (a kanban card, a Herdr terminal, or the parent turn) and wait for the reply. Do not wait on a human at this pane's keyboard. Search `docs/solutions/` for notes on the area (call the Skill tool with "learnings").
 
 **Designs folder.** If this ticket touches UI, resolve release `<N>` from lineage: ticket `**Base:** release/<N>`, or the parent spec's `**Base:** release/<N>` when the ticket base is `spec/<issue>`. Check `.designs/release-<N>/` (non-empty: any file other than `.gitkeep`, `.gitignore`, or `README.md`). If non-empty, open that folder and build the UI to match those files. Missing or empty: continue without design. `main` / hotfix bases have no release designs folder. See `docs/agents/designs.md`.
 
@@ -61,7 +61,7 @@ If `docs/agents/branching.md` sets `review: auto` for one of the ticket's labels
 
 Otherwise:
 
-- **Parent owns this land.** A parent started this session and named a report address: report the pull request URL there (what you skipped, any risk), and wait for that parent to tell you to land. Do not ask the human at this pane.
+- **Parent owns this land.** A parent started this session: report the pull request URL to that parent (what you skipped, any risk), on the address it named, and wait for that parent to tell you to land. Do not ask the human at this pane.
 - **`/ship-ticket` owns this land.** Tell the user the pull request is ready, and that landing waits for their approval.
 
 End that report with one or two lines: what you skipped or did not check, and any risk the reviewer should know.

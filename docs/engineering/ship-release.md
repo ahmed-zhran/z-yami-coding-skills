@@ -22,7 +22,7 @@ You invoke this by typing `/ship-release`, and the agent won't reach for it on i
 
 ## Prerequisites
 
-[setup-z-yami-coding-skills](https://aihero.dev/skills-setup-z-yami-coding-skills) has been run in the repo. Once a spec's tickets are ready to build, this session is inside Herdr: the TUI (`HERDR_ENV=1`) or Herdr Desktop (`HC_TERMINAL_ID` set). If it is neither, that spec stops rather than collapsing its tickets onto one branch.
+[setup-z-yami-coding-skills](https://aihero.dev/skills-setup-z-yami-coding-skills) has been run in the repo. Once a spec's tickets are ready to build, this session picks a mechanism: Hermes kanban when it is a Hermes agent, Herdr when it is inside Herdr (TUI `HERDR_ENV=1`, Desktop `HC_TERMINAL_ID`), otherwise a subagent per ticket. A missing Herdr session does not stop the spec, and it does not collapse the tickets onto one branch.
 
 A previous release's `docs/agents/pending-release.md` must have no open blocking box. The first release has no such file, and that is fine.
 
@@ -30,7 +30,7 @@ A previous release's `docs/agents/pending-release.md` must have no open blocking
 
 The leading word beside authority is the **gate**. Before the release pull request, the session runs the test suite, a code review, a security review, and **human testing**: it writes `docs/releases/<N>/human-testing.md` from this release's user stories by surface, and stops until Sign-off is Approved. The release PR is not a substitute. After the tag, `docs/agents/pending-release.md` is on `main` with open boxes: human-testing feedback into next-release tickets, retro, reflect, learnings, debt, the ADRs the release touched, architecture drift, a risk and repo-scale note, any decision only a human can make, a skills update (`/sync-skills`), and last **`/empower-crafting`**. Checking a box means that work is done. The next `/ship-release` or `/release start` refuses while one is open.
 
-Tickets that are still blocked do not get a session. When one lands, the tickets it was blocking can start. The shipping session keeps its own tab, packs ticket sessions into sibling tabs (at most six per 2×3 grid), **steers** every pane it opened (screen-read loop for allowlist dialogs that stay `working`), lands lower levels under release authority, and closes finished child panes.
+Tickets that are still blocked do not get a session. When one lands, the tickets it was blocking can start. The shipping session **steers** every ticket it started and lands lower levels under release authority. The mechanism is Hermes kanban, Herdr, or a subagent, in that order. When Herdr is the pick, ticket sessions pack into sibling tabs (at most six per 2×3 grid), the screen-read loop clears allowlist dialogs that stay `working`, and a finished child's pane closes.
 
 ## Common questions
 
@@ -48,12 +48,12 @@ No. Release authority covers those. You approve the release pull request into `m
 
 **What if Herdr is not running?**
 
-It stops. It will not quietly switch to one shared branch. Open the session inside Herdr and run it again.
+The run continues with the next mechanism. A Hermes agent uses the kanban when the board can spawn workers. Any other session uses a subagent per ready ticket. Each ticket still gets its own pull request. The run does not fold them onto one shared branch.
 
 ## It's working if
 
-- Ready tickets appear in sibling child tabs (not the shipping tab), and blocked tickets do not.
-- Ticket and spec panes do not wait on you for merges; the shipping session lands them.
+- Ready tickets run outside this window (a kanban card, a Herdr child tab, or a subagent), and blocked tickets do not.
+- Ticket and spec sessions do not wait on you for merges. The shipping session lands them.
 - You are asked to approve the release pull request into `main`, then the tag lands.
 - After the tag, `docs/agents/pending-release.md` is on `main` and its boxes are still open.
 - Starting the next release, before those boxes are checked, stops and lists them.

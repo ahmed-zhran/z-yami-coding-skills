@@ -2,7 +2,7 @@
 
 `herdr-app` changes what the Herdr Desktop window shows: spaces, tabs, panes, layouts, and mods. It does not start the agent. `hc` does that, and this skill makes the terminal visible.
 
-A terminal with no `herdr.space` label stays hidden. `spec-flow` uses this skill so each ticket terminal is labeled into a sibling child tab of the current space (not the parent's tab). `/ship-spec` and `/ship-release` both reach that procedure.
+A terminal with no `herdr.space` label stays hidden. When `spec-flow` chose Herdr on Desktop, it uses this skill so each ticket terminal is labeled into a sibling child tab of the current space (not the parent's tab). `/ship-spec` and `/ship-release` reach that procedure only for that pick.
 
 **Focus etiquette** is the default: stay in the agent's current space, create with `--focus false`, and never `space.select` or yank the window for convenience unless you asked, or the work cannot stay put (the agent says so first).
 
